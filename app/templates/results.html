@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Results - AI Resume Screening{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="card mb-4">
+            <div class="card-body p-5">
+                <h1 class="card-title text-center mb-4">
+                    <i class="bi bi-bar-chart-line me-2 text-primary"></i>
+                    Screening Results
+                </h1>
+
+                <!-- Score Display -->
+                <div class="text-center mb-5">
+                    <div class="score-display">{{ score }}%</div>
+                    <p class="text-muted">Match Score</p>
+                    <div class="progress mb-3">
+                        <div class="progress-bar bg-primary" role="progressbar" style="width: {{ score }}%" aria-valuenow="{{ score }}" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    {% if score >= 80 %}
+                        <div class="alert alert-success">
+                            <i class="bi bi-check-circle-fill me-2"></i>Excellent match! This candidate is highly qualified.
+                        </div>
+                    {% elif score >= 60 %}
+                        <div class="alert alert-warning">
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i>Good match. Consider this candidate with some training.
+                        </div>
+                    {% else %}
+                        <div class="alert alert-danger">
+                            <i class="bi bi-x-circle-fill me-2"></i>Poor match. This candidate may not be suitable.
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="row">
+                    <!-- Extracted Skills -->
+                    <div class="col-md-4 mb-4">
+                        <div class="skill-list">
+                            <h6 class="text-primary">
+                                <i class="bi bi-lightbulb me-2"></i>Extracted Skills ({{ extracted_skills|length }})
+                            </h6>
+                            {% if extracted_skills %}
+                                {% for skill in extracted_skills %}
+                                <span class="skill-item">{{ skill.title() }}</span>
+                                {% endfor %}
+                            {% else %}
+                                <p class="text-muted mb-0">No skills detected</p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Matched Skills -->
+                    <div class="col-md-4 mb-4">
+                        <div class="skill-list">
+                            <h6 class="text-success">
+                                <i class="bi bi-check-circle me-2"></i>Matched Skills ({{ matched_skills|length }})
+                            </h6>
+                            {% if matched_skills %}
+                                {% for skill in matched_skills %}
+                                <span class="skill-item">{{ skill.title() }}</span>
+                                {% endfor %}
+                            {% else %}
+                                <p class="text-muted mb-0">No matching skills</p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Missing Skills -->
+                    <div class="col-md-4 mb-4">
+                        <div class="skill-list">
+                            <h6 class="text-danger">
+                                <i class="bi bi-x-circle me-2"></i>Missing Skills ({{ missing_skills|length }})
+                            </h6>
+                            {% if missing_skills %}
+                                {% for skill in missing_skills %}
+                                <span class="skill-item missing-skill">{{ skill.title() }}</span>
+                                {% endfor %}
+                            {% else %}
+                                <p class="text-muted mb-0">All required skills present</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <a href="/" class="btn btn-secondary btn-lg">
+                        <i class="bi bi-arrow-left me-2"></i>Screen Another Resume
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
